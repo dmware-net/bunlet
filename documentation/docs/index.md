@@ -27,10 +27,10 @@ cd my-app
 bunlet dev
 ```
 
-Or [set up from source](https://github.com/dipankar/bunlet):
+Or [set up from source](https://github.com/dmware-net/bunlet):
 
 ```bash
-git clone https://github.com/dipankar/bunlet
+git clone https://github.com/dmware-net/bunlet
 cd bunlet
 bun run setup
 bun run doctor

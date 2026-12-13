@@ -3,7 +3,7 @@
 > Official CLI for the Bunlet desktop framework — scaffold, develop, build, and package cross-platform desktop apps with a single command.
 
 [![npm version](https://img.shields.io/npm/v/@bunlet/cli)](https://www.npmjs.com/package/@bunlet/cli)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/dipankar/bunlet/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/dmware-net/bunlet/blob/main/LICENSE)
 
 The Bunlet CLI is the fastest way to create and ship cross-platform desktop apps using Bun and native WebViews. One binary — every command you need from project creation to production installers.
 
@@ -345,8 +345,8 @@ Windows 10 requires the WebView2 Runtime. Download it from [Microsoft](https://d
 
 - [@bunlet/core](https://www.npmjs.com/package/@bunlet/core) — the runtime your app uses (`app`, `BrowserWindow`, IPC, native APIs)
 - [@bunlet/cef](https://www.npmjs.com/package/@bunlet/cef) — optional Chromium backend (use with `--webview cef`)
-- [Bunlet on GitHub](https://github.com/dipankar/bunlet) — source code, examples, and contribution guide
+- [Bunlet on GitHub](https://github.com/dmware-net/bunlet) — source code, examples, and contribution guide
 
 ## License
 
-MIT — see [LICENSE](https://github.com/dipankar/bunlet/blob/main/LICENSE) for details.
+MIT — see [LICENSE](https://github.com/dmware-net/bunlet/blob/main/LICENSE) for details.

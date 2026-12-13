@@ -3,7 +3,7 @@
 > Native CEF (Chromium Embedded Framework) bindings for the Bunlet desktop framework — full Chromium 146+ runtime as an alternative to system WebView.
 
 [![crates.io](https://img.shields.io/crates/v/bunlet-cef-native)](https://crates.io/crates/bunlet-cef-native)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/dipankar/bunlet/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/dmware-net/bunlet/blob/main/LICENSE)
 
 Cross-platform desktop app native bindings using Chromium Embedded Framework and NAPI-RS. This is the Rust crate that powers the `@bunlet/cef` npm package.
 
@@ -99,4 +99,4 @@ When using `@bunlet/cef` via npm, the helper is included automatically. When con
 
 ## License
 
-MIT — see [LICENSE](https://github.com/dipankar/bunlet/blob/main/LICENSE) for details.
+MIT — see [LICENSE](https://github.com/dmware-net/bunlet/blob/main/LICENSE) for details.

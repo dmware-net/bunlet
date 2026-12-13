@@ -4,7 +4,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@bunlet/cef)](https://www.npmjs.com/package/@bunlet/cef)
 [![crates.io](https://img.shields.io/crates/v/bunlet-cef-native)](https://crates.io/crates/bunlet-cef-native)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/dipankar/bunlet/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/dmware-net/bunlet/blob/main/LICENSE)
 
 This package replaces Bunlet's default system WebView with an embedded Chromium runtime. Install it when you need consistent rendering across platforms, full DevTools, complete cookie access, or `executeJavaScript` that returns values.
 
@@ -145,8 +145,8 @@ If you don't need the full Chromium runtime, remove this package — Bunlet defa
 - [@bunlet/native](https://www.npmjs.com/package/@bunlet/native) — system WebView backend (default, no extra size)
 - [@bunlet/cli](https://www.npmjs.com/package/@bunlet/cli) — scaffold, build, and package your app
 - [bunlet-cef-native](https://crates.io/crates/bunlet-cef-native) — Rust crate this package consumes
-- [Bunlet on GitHub](https://github.com/dipankar/bunlet) — source and contribution guide
+- [Bunlet on GitHub](https://github.com/dmware-net/bunlet) — source and contribution guide
 
 ## License
 
-MIT — see [LICENSE](https://github.com/dipankar/bunlet/blob/main/LICENSE) for details.
+MIT — see [LICENSE](https://github.com/dmware-net/bunlet/blob/main/LICENSE) for details.

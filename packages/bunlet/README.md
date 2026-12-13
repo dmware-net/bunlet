@@ -397,7 +397,7 @@ export default defineConfig({
 - **`executeJavaScript` is fire-and-forget** on the system WebView backend. Use IPC to return values from JS.
 - **CEF backend** is optional and requires building the `@bunlet/cef` package. Parity is in progress.
 
-See the [repository docs](https://github.com/dipankar/bunlet) for architecture details and the full roadmap.
+See the [repository docs](https://github.com/dmware-net/bunlet) for architecture details and the full roadmap.
 
 ---
 
@@ -544,10 +544,10 @@ Bunlet lets you write your entire backend in TypeScript instead of splitting log
 - [@bunlet/cli](https://www.npmjs.com/package/@bunlet/cli) — scaffold, dev server, production build, and platform installers
 - [@bunlet/native](https://www.npmjs.com/package/@bunlet/native) — Rust NAPI-RS native module (installed automatically)
 - [@bunlet/cef](https://www.npmjs.com/package/@bunlet/cef) — optional Chromium backend
-- [Bunlet on GitHub](https://github.com/dipankar/bunlet) — source code, examples, and contribution guide
+- [Bunlet on GitHub](https://github.com/dmware-net/bunlet) — source code, examples, and contribution guide
 
 ---
 
 ## License
 
-MIT — see [LICENSE](https://github.com/dipankar/bunlet/blob/main/LICENSE).
+MIT — see [LICENSE](https://github.com/dmware-net/bunlet/blob/main/LICENSE).
