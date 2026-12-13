@@ -8,7 +8,7 @@
 [![Bun](https://img.shields.io/badge/Bun-%3E%3D1.0-orange.svg)](https://bun.sh/)
 [![npm](https://img.shields.io/npm/v/@bunlet/core)](https://www.npmjs.com/package/@bunlet/core)
 [![crates.io](https://img.shields.io/crates/v/bunlet-native)](https://crates.io/crates/bunlet-native)
-[![GitHub Release](https://img.shields.io/github/v/release/bunlet/bunlet)](https://github.com/dipankar/bunlet/releases)
+[![GitHub Release](https://img.shields.io/github/v/release/dmware-net/bunlet)](https://github.com/dmware-net/bunlet/releases)
 
 Bunlet is a modern desktop application framework that combines the speed of [Bun](https://bun.sh) with native WebView rendering. Create cross-platform desktop apps with TypeScript while keeping installers small and memory usage low.
 
@@ -45,7 +45,7 @@ bun run dev
 
 ```bash
 # Clone and set up everything in one command
-git clone https://github.com/dipankar/bunlet.git
+git clone https://github.com/dmware-net/bunlet.git
 cd bunlet
 bun run setup
 

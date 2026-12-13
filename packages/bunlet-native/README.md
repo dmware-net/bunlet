@@ -4,7 +4,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@bunlet/native)](https://www.npmjs.com/package/@bunlet/native)
 [![crates.io](https://img.shields.io/crates/v/bunlet-native)](https://crates.io/crates/bunlet-native)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/dipankar/bunlet/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/dmware-net/bunlet/blob/main/LICENSE)
 
 Powers the system WebView backend for Bunlet. This package is a low-level NAPI-RS native module — **you probably don't need to install it directly.**
 
@@ -160,4 +160,4 @@ For full cookie access, `executeJavaScript` return values, and consistent render
 
 ## License
 
-MIT — see [LICENSE](https://github.com/dipankar/bunlet/blob/main/LICENSE) for details.
+MIT — see [LICENSE](https://github.com/dmware-net/bunlet/blob/main/LICENSE) for details.

@@ -1,8 +1,8 @@
 site_name: Bunlet
 site_description: Build desktop apps with Bun
 site_url: https://bunlet.dev
-repo_url: https://github.com/dipankar/bunlet
-repo_name: dipankar/bunlet
+repo_url: https://github.com/dmware-net/bunlet
+repo_name: dmware-net/bunlet
 
 theme:
   name: material
@@ -54,7 +54,7 @@ plugins:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/dipankar/bunlet
+      link: https://github.com/dmware-net/bunlet
 
 nav:
   - Home: index.md

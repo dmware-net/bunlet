@@ -104,7 +104,7 @@ bun run bunlet <command>
 For contributors or those who want the latest development version:
 
 ```bash
-git clone https://github.com/dipankar/bunlet
+git clone https://github.com/dmware-net/bunlet
 cd bunlet
 bun run setup    # install + build native + build TypeScript
 bun run doctor   # verify your environment
