@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Linux: `@bunlet/native` no longer links libxdo, so it builds and loads on
+  Wayland-first distributions without X11 tooling (e.g. RHEL 10). Menus and
+  the system tray use GTK only. Clicking the predefined Copy, Cut, Paste and
+  Select All menu items no longer synthesizes key presses on Linux (the
+  keyboard shortcuts are unaffected); build with `--features libxdo` to
+  restore that on X11.
+
 ## [0.3.1] - 2026-05-20
 
 Version-alignment release. v0.2.3 successfully published

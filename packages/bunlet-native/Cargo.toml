@@ -18,6 +18,10 @@ crate-type = ["cdylib"]
 default = []
 devtools = []
 screen-tao-fallback = []
+# Link libxdo on Linux so clicking the predefined Copy/Cut/Paste/Select All
+# menu items sends the key sequence (X11 only). Off by default: menus and the
+# tray use GTK alone, and the keyboard shortcuts work without it.
+libxdo = ["muda/libxdo", "tray-icon/libxdo"]
 
 [dependencies]
 # NAPI bindings for Bun/Node.js
@@ -54,8 +58,8 @@ send_wrapper = "0.6"
 
 # Phase 2: Native APIs
 rfd = "0.15"                    # File dialogs
-muda = "0.17"                   # Menu system
-tray-icon = "0.21"              # System tray
+muda = { version = "0.17", default-features = false, features = ["gtk"] }  # Menu system
+tray-icon = { version = "0.21", default-features = false }               # System tray
 notify-rust = "4"               # Desktop notifications
 arboard = "3"                   # Clipboard
 global-hotkey = "0.8"           # Global shortcuts
