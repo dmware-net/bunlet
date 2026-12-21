@@ -107,6 +107,14 @@ scripts/               # Build and dev scripts
 - `cargo check` and `tsc --noEmit` must pass
 - `bun test` must pass
 
+## Releasing
+
+1. Move the `[Unreleased]` entries in `CHANGELOG.md` under a new `## [X.Y.Z] - YYYY-MM-DD` heading
+   and bump the package versions.
+2. Tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. The Release workflow builds, publishes, and creates the GitHub Release with that changelog
+   section as its notes. The GitHub Release job fails if the section is missing.
+
 ## Reporting Issues
 
 Open an issue at [GitHub Issues](https://github.com/anomalyco/bunlet/issues).
