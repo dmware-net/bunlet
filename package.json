@@ -26,6 +26,6 @@
   "devDependencies": {
     "@bunlet/cli": "workspace:*",
     "@types/bun": "latest",
-    "typescript": "^5.3.0"
+    "typescript": "^7.1.2"
   }
 }
