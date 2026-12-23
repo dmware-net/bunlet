@@ -15,6 +15,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Select All menu items no longer synthesizes key presses on Linux (the
   keyboard shortcuts are unaffected); build with `--features libxdo` to
   restore that on X11.
+- `shell.openExternal()` now only opens `http:`, `https:` and `mailto:` URLs
+  and rejects anything else (including `file:` and custom protocols) with an
+  error. Use `shell.openPath()` for local files.
+- Windows: `shell.openExternal()` and `shell.openPath()` call `ShellExecuteW`
+  directly instead of going through `cmd /c start`.
+- `bunlet publish --s3` runs the AWS CLI without a shell and checks that the
+  configured bucket and region are well-formed.
 
 ## [0.3.1] - 2026-05-20
 
