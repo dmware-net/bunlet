@@ -16,6 +16,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   keyboard shortcuts are unaffected); build with `--features libxdo` to
   restore that on X11.
 
+### Fixed
+
+- `session.cookies.get()` now honors `filter.url` (matching the cookie
+  domain against the URL host, the path with RFC 6265 path-match rules,
+  and `secure` cookies only for `https:`) and matches `filter.path` on a
+  path segment boundary, so `/api` no longer matches `/apiv2`.
+
 ## [0.3.1] - 2026-05-20
 
 Version-alignment release. v0.2.3 successfully published
