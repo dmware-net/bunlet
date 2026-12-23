@@ -187,51 +187,55 @@ export abstract class BaseProvider implements UpdateProvider {
 }
 
 /**
- * Parse a version string into comparable parts.
- * Pre-release tags (alpha, beta, rc) sort before their numeric release.
+ * Parse a version string into its release numbers and pre-release identifiers.
+ * A leading "v" and build metadata ("+build.5") are dropped.
  */
-export function parseVersion(version: string): Array<{ num: number; pre?: string }> {
-  const stripped = version.replace(/^v/, '');
-  return stripped.split('.').map((segment) => {
-    const dashIdx = segment.indexOf('-');
-    if (dashIdx === -1) {
-      const num = parseInt(segment, 10);
-      return { num: Number.isNaN(num) ? 0 : num };
-    }
-    const num = parseInt(segment.slice(0, dashIdx), 10);
-    const pre = segment.slice(dashIdx + 1);
-    return { num: Number.isNaN(num) ? 0 : num, pre };
-  });
+export function parseVersion(version: string): { release: number[]; pre: string[] } {
+  const core = version.replace(/^v/, '').split('+', 1)[0] ?? '';
+  const dashIdx = core.indexOf('-');
+  const release = dashIdx === -1 ? core : core.slice(0, dashIdx);
+  const pre = dashIdx === -1 ? '' : core.slice(dashIdx + 1);
+  return {
+    release: release.split('.').map((part) => parseInt(part, 10) || 0),
+    pre: pre === '' ? [] : pre.split('.'),
+  };
 }
 
 /**
- * Compare two version strings.
+ * Compare two version strings by SemVer precedence.
  * Returns: -1 if a < b, 0 if a == b, 1 if a > b
  * Pre-release versions sort before their release: 1.0.0-alpha < 1.0.0
+ * Missing release parts count as zero: 1.0 == 1.0.0
  */
 export function compareVersions(a: string, b: string): number {
-  const partsA = parseVersion(a);
-  const partsB = parseVersion(b);
-  const maxLength = Math.max(partsA.length, partsB.length);
+  const versionA = parseVersion(a);
+  const versionB = parseVersion(b);
 
-  for (let i = 0; i < maxLength; i++) {
-    const pA = partsA[i] || { num: 0 };
-    const pB = partsB[i] || { num: 0 };
-
-    if (pA.num !== pB.num) {
-      return pA.num > pB.num ? 1 : -1;
-    }
-
-    const preA = pA.pre ?? null;
-    const preB = pB.pre ?? null;
-
-    if (preA === null && preB !== null) return 1;
-    if (preA !== null && preB === null) return -1;
-    if (preA !== null && preB !== null) {
-      const cmp = preA.localeCompare(preB);
-      if (cmp !== 0) return cmp;
-    }
+  const releaseLength = Math.max(versionA.release.length, versionB.release.length);
+  for (let i = 0; i < releaseLength; i++) {
+    const numA = versionA.release[i] ?? 0;
+    const numB = versionB.release[i] ?? 0;
+    if (numA !== numB) return numA > numB ? 1 : -1;
   }
 
-  return 0;
+  if (versionA.pre.length === 0 || versionB.pre.length === 0) {
+    return Math.sign(versionB.pre.length - versionA.pre.length);
+  }
+
+  const shared = Math.min(versionA.pre.length, versionB.pre.length);
+  for (let i = 0; i < shared; i++) {
+    const cmp = comparePreRelease(versionA.pre[i]!, versionB.pre[i]!);
+    if (cmp !== 0) return cmp;
+  }
+  return Math.sign(versionA.pre.length - versionB.pre.length);
+}
+
+/** Numbers compare by value and sort before names, which compare by character code. */
+function comparePreRelease(a: string, b: string): number {
+  if (a === b) return 0;
+  const numericA = /^\d+$/.test(a);
+  const numericB = /^\d+$/.test(b);
+  if (numericA && numericB) return Math.sign(Number(a) - Number(b));
+  if (numericA !== numericB) return numericA ? -1 : 1;
+  return a < b ? -1 : 1;
 }
