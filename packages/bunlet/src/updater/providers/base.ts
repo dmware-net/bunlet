@@ -235,7 +235,8 @@ function comparePreRelease(a: string, b: string): number {
   if (a === b) return 0;
   const numericA = /^\d+$/.test(a);
   const numericB = /^\d+$/.test(b);
-  if (numericA && numericB) return Math.sign(Number(a) - Number(b));
   if (numericA !== numericB) return numericA ? -1 : 1;
+  // The longer number is the larger one. Number() would round the ones past 2^53.
+  if (numericA && a.length !== b.length) return a.length < b.length ? -1 : 1;
   return a < b ? -1 : 1;
 }
