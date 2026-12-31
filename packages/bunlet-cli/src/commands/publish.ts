@@ -465,6 +465,27 @@ async function publishToGitHub(
   console.log(`\n  Release URL: ${release.html_url}`);
 }
 
+const S3_BUCKET_PATTERN = /^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/;
+const AWS_REGION_PATTERN = /^[a-z]{2}(-[a-z0-9]+)+-\d+$/;
+
+/**
+ * Build the argument list for `aws s3 cp`. Returned as an array so it can be
+ * passed to execFileSync without a shell parsing any of the values.
+ */
+export function buildS3UploadArgs(
+  bucket: string,
+  region: string,
+  file: { name: string; path: string }
+): string[] {
+  if (!S3_BUCKET_PATTERN.test(bucket)) {
+    throw new Error(`Invalid S3 bucket name: ${JSON.stringify(bucket)}`);
+  }
+  if (!AWS_REGION_PATTERN.test(region)) {
+    throw new Error(`Invalid AWS region: ${JSON.stringify(region)}`);
+  }
+  return ['s3', 'cp', file.path, `s3://${bucket}/${file.name}`, '--region', region];
+}
+
 /**
  * Publish to S3
  */
@@ -483,15 +504,14 @@ async function publishToS3(
 
   // This is a simplified implementation
   // In production, use AWS SDK or proper S3 signing
+  const { execFileSync } = require('child_process') as typeof import('child_process');
   for (const file of files) {
     console.log(`  Uploading ${file.name}...`);
 
     // Using AWS CLI if available
-    const { execSync } = require('child_process');
+    const args = buildS3UploadArgs(bucket, region, file);
     try {
-      execSync(`aws s3 cp "${file.path}" "s3://${bucket}/${file.name}" --region ${region}`, {
-        stdio: 'pipe',
-      });
+      execFileSync('aws', args, { stdio: 'pipe' });
       console.log(`  ✓ ${file.name}`);
     } catch (e) {
       console.warn(`  ⚠ Failed to upload ${file.name}: AWS CLI required`);
