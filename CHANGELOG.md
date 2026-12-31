@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   keyboard shortcuts are unaffected); build with `--features libxdo` to
   restore that on X11.
 
+### Fixed
+
+- Auto-updater: `compareVersions` ignores `+build` metadata and orders pre-releases per SemVer, so `1.0.0+build.5` is no longer offered as an update to `1.0.0` (#21).
+
 ## [0.3.1] - 2026-05-20
 
 Version-alignment release. v0.2.3 successfully published
