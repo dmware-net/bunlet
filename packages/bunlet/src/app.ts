@@ -248,7 +248,7 @@ class App extends EventEmitter {
           this.sendIpcResponse(windowId, id, null, {
             code: -32602,
             message: 'Invalid params',
-            data: { bunletCode: BunletErrorCode.IPC_VALIDATION_FAILED, issues: error.errors },
+            data: { bunletCode: BunletErrorCode.IPC_VALIDATION_FAILED, issues: error.issues },
           });
         } else {
           // Handler error

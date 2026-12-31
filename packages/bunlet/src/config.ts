@@ -35,7 +35,7 @@ export const buildConfigSchema = z.object({
   sourcemap: z.union([z.boolean(), z.enum(['inline', 'external'])]).optional(),
   bytecode: z.boolean().optional(),
   external: z.array(z.string()).optional(),
-  define: z.record(z.string()).optional(),
+  define: z.record(z.string(), z.string()).optional(),
 });
 
 export const macPackageConfigSchema = z.object({
