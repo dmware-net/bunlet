@@ -159,15 +159,25 @@ export class Cookies extends EventEmitter {
           const fd = filter.domain;
           result = result.filter((c) => {
             if (!c.domain) return false;
-            if (c.domain === fd) return true;
-            // A cookie for ".example.com" should match filter "example.com"
-            // but "notexample.com" should NOT match filter "example.com"
-            const dotted = fd.startsWith('.') ? fd : `.${fd}`;
-            return c.domain === dotted || c.domain?.endsWith(dotted);
+            return domainMatchesFilter(c.domain, fd);
           });
         }
         if (filter.path) {
-          result = result.filter((c) => c.path === filter.path || c.path?.startsWith(filter.path!));
+          const filterPath = filter.path;
+          result = result.filter(
+            (c) => c.path !== undefined && cookiePathMatches(filterPath, c.path)
+          );
+        }
+        if (filter.url) {
+          const url = new URL(filter.url);
+          const host = url.hostname.toLowerCase();
+          const requestPath = url.pathname;
+          result = result.filter((c) => {
+            if (!c.domain || !cookieDomainMatchesHost(c.domain, host)) return false;
+            if (!cookiePathMatches(c.path ?? '/', requestPath)) return false;
+            if (c.secure && url.protocol !== 'https:') return false;
+            return true;
+          });
         }
         if (filter.secure !== undefined) {
           result = result.filter((c) => c.secure === filter.secure);
@@ -495,6 +505,30 @@ export const session = {
     return Session.fromPartition(partition);
   },
 };
+
+function domainMatchesFilter(cookieDomain: string, filterDomain: string): boolean {
+  if (cookieDomain === filterDomain) return true;
+  // A cookie for ".example.com" should match filter "example.com"
+  // but "notexample.com" should NOT match filter "example.com"
+  const dotted = filterDomain.startsWith('.') ? filterDomain : `.${filterDomain}`;
+  return cookieDomain === dotted || cookieDomain.endsWith(dotted);
+}
+
+function cookieDomainMatchesHost(cookieDomain: string, host: string): boolean {
+  const domain = (
+    cookieDomain.startsWith('.') ? cookieDomain.slice(1) : cookieDomain
+  ).toLowerCase();
+  if (!domain) return false;
+  // Exact match, or the host is a subdomain on a label boundary.
+  return host === domain || host.endsWith(`.${domain}`);
+}
+
+function cookiePathMatches(basePath: string, candidatePath: string): boolean {
+  // RFC 6265 section 5.1.4: equal, or basePath is a prefix ending at a "/" boundary.
+  if (basePath === candidatePath) return true;
+  if (!candidatePath.startsWith(basePath)) return false;
+  return basePath.endsWith('/') || candidatePath.charAt(basePath.length) === '/';
+}
 
 function normalizePartition(partition: string): string {
   if (!partition) {
