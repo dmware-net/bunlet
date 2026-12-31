@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   keyboard shortcuts are unaffected); build with `--features libxdo` to
   restore that on X11.
 
+### Fixed
+
+- `screen.getDisplayMatching` returns the display with the largest overlap, as documented (#28).
+
 ## [0.3.1] - 2026-05-20
 
 Version-alignment release. v0.2.3 successfully published

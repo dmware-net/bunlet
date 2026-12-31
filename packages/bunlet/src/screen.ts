@@ -95,6 +95,12 @@ function toDisplay(info: {
   };
 }
 
+function overlapArea(a: Rectangle, b: Rectangle): number {
+  const width = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
+  const height = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
+  return Math.max(0, width) * Math.max(0, height);
+}
+
 /**
  * Screen API singleton
  */
@@ -125,17 +131,18 @@ export const screen = {
    * @returns The display nearest to the point
    */
   getDisplayNearestPoint(point: Point): Display {
+    assertRuntimeCapability('screen', 'screen.getDisplayNearestPoint()');
     const info = native.getDisplayNearestPoint(point.x, point.y);
     return toDisplay(info);
   },
 
   /**
-   * Get the display that contains the specified point
-   * @param point - The point to check
-   * @returns The display containing the point, or the nearest display if none contain it
+   * Get the display that has the most overlap with the given rectangle
+   * @param rect - The rectangle to check
+   * @returns The display with the largest overlap, or the one nearest to the
+   * rectangle's centre if none overlaps
    */
   getDisplayMatching(rect: Rectangle): Display {
-    // Find the display that has the most overlap with the given rectangle
     const displays = this.getAllDisplays();
 
     if (displays.length === 0) {
@@ -146,25 +153,23 @@ export const screen = {
       return displays[0];
     }
 
-    // Calculate the center point of the rectangle
-    const centerX = rect.x + rect.width / 2;
-    const centerY = rect.y + rect.height / 2;
-
-    // Find the display containing the center point
+    let best: Display | undefined;
+    let bestArea = 0;
     for (const display of displays) {
-      const b = display.bounds;
-      if (
-        centerX >= b.x &&
-        centerX < b.x + b.width &&
-        centerY >= b.y &&
-        centerY < b.y + b.height
-      ) {
-        return display;
+      const area = overlapArea(rect, display.bounds);
+      if (area > bestArea) {
+        best = display;
+        bestArea = area;
       }
     }
 
-    // Fall back to nearest point
-    return this.getDisplayNearestPoint({ x: centerX, y: centerY });
+    return (
+      best ??
+      this.getDisplayNearestPoint({
+        x: rect.x + rect.width / 2,
+        y: rect.y + rect.height / 2,
+      })
+    );
   },
 
   /**

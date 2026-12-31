@@ -30,8 +30,10 @@ const mockNative = {
   primeScreenCache: mock(() => {}),
 };
 
+const mockAssertCapability = mock((_capability: string, _api: string) => {});
+
 mock.module('./runtime', () => ({
-  assertRuntimeCapability() {},
+  assertRuntimeCapability: mockAssertCapability,
   native: mockNative,
 }));
 
@@ -42,9 +44,12 @@ describe('screen', () => {
     for (const k of Object.keys(mockNative) as Array<keyof typeof mockNative>) {
       mockNative[k].mockClear();
     }
+    mockAssertCapability.mockClear();
   });
 
-  afterEach(() => {});
+  afterEach(() => {
+    mockNative.getAllDisplays.mockImplementation(() => [mockDisplay]);
+  });
 
   test('getPrimaryDisplay returns a structured Display', () => {
     const d = screen.getPrimaryDisplay();
@@ -65,5 +70,37 @@ describe('screen', () => {
     const d = screen.getDisplayNearestPoint({ x: 500, y: 500 });
     expect(d.id).toBe(0);
     expect(mockNative.getDisplayNearestPoint).toHaveBeenCalledWith(500, 500);
+  });
+
+  test('getDisplayNearestPoint checks the screen capability', () => {
+    screen.getDisplayNearestPoint({ x: 0, y: 0 });
+    expect(mockAssertCapability).toHaveBeenCalledWith('screen', 'screen.getDisplayNearestPoint()');
+  });
+
+  describe('getDisplayMatching', () => {
+    const landscape = { ...mockDisplay, id: 1, x: 0, y: 0, width: 1000, height: 1000 };
+    const portrait = { ...mockDisplay, id: 2, x: 1000, y: 0, width: 1000, height: 3000 };
+
+    test('returns the display with the largest overlap, not the one with the centre', () => {
+      mockNative.getAllDisplays.mockImplementation(() => [landscape, portrait]);
+      expect(screen.getDisplayMatching({ x: 500, y: 0, width: 900, height: 1990 }).id).toBe(2);
+    });
+
+    test('returns the display that contains the whole rectangle', () => {
+      mockNative.getAllDisplays.mockImplementation(() => [portrait, landscape]);
+      expect(screen.getDisplayMatching({ x: 100, y: 100, width: 200, height: 200 }).id).toBe(1);
+    });
+
+    test('falls back to the display nearest to the centre when nothing overlaps', () => {
+      mockNative.getAllDisplays.mockImplementation(() => [landscape, portrait]);
+      mockNative.getDisplayNearestPoint.mockImplementationOnce(() => portrait);
+      expect(screen.getDisplayMatching({ x: 2100, y: 3100, width: 200, height: 100 }).id).toBe(2);
+      expect(mockNative.getDisplayNearestPoint).toHaveBeenCalledWith(2200, 3150);
+    });
+
+    test('returns the only display directly', () => {
+      expect(screen.getDisplayMatching({ x: 9000, y: 9000, width: 10, height: 10 }).id).toBe(0);
+      expect(mockNative.getDisplayNearestPoint).not.toHaveBeenCalled();
+    });
   });
 });
