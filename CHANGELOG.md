@@ -16,6 +16,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   keyboard shortcuts are unaffected); build with `--features libxdo` to
   restore that on X11.
 
+### Fixed
+
+- `globalShortcut`: `CmdOrCtrl` / `CommandOrControl` are recognised, and
+  unknown accelerator tokens make `register` return `false` instead of
+  registering a different shortcut (#24).
+
 ## [0.3.1] - 2026-05-20
 
 Version-alignment release. v0.2.3 successfully published

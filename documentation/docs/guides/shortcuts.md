@@ -30,6 +30,7 @@ if (registered) {
 | `Control` | Control key |
 | `Ctrl` | Alias for Control |
 | `CmdOrCtrl` | Command on macOS, Control elsewhere |
+| `CommandOrControl` | Alias for CmdOrCtrl |
 | `Alt` | Alt/Option key |
 | `Option` | Alias for Alt (macOS) |
 | `Shift` | Shift key |
