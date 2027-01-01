@@ -79,7 +79,8 @@ pub fn set_shortcut_callback(callback: ThreadsafeFunction<u32, ErrorStrategy::Fa
 }
 
 /// Parse an accelerator string into a HotKey
-/// Supports formats like: "Ctrl+Shift+A", "Cmd+Option+Z", "Alt+F4"
+/// Supports formats like: "Ctrl+Shift+A", "CmdOrCtrl+S", "Cmd+Option+Z", "Alt+F4"
+/// Returns `None` if any token is unknown or there is no key besides modifiers
 fn parse_accelerator(accelerator: &str) -> Option<HotKey> {
     let parts: Vec<&str> = accelerator.split('+').map(|s| s.trim()).collect();
     if parts.is_empty() {
@@ -95,6 +96,13 @@ fn parse_accelerator(accelerator: &str) -> Option<HotKey> {
             // Modifiers
             "ctrl" | "control" => modifiers |= Modifiers::CONTROL,
             "cmd" | "command" | "meta" | "super" => modifiers |= Modifiers::META,
+            "cmdorctrl" | "commandorcontrol" => {
+                modifiers |= if cfg!(target_os = "macos") {
+                    Modifiers::META
+                } else {
+                    Modifiers::CONTROL
+                }
+            }
             "alt" | "option" => modifiers |= Modifiers::ALT,
             "shift" => modifiers |= Modifiers::SHIFT,
 
@@ -171,11 +179,11 @@ fn parse_accelerator(accelerator: &str) -> Option<HotKey> {
                     'x' => Some(Code::KeyX),
                     'y' => Some(Code::KeyY),
                     'z' => Some(Code::KeyZ),
-                    _ => None,
+                    _ => return None,
                 };
             }
 
-            _ => {}
+            _ => return None,
         }
     }
 
@@ -248,4 +256,58 @@ pub fn unregister_all_shortcuts() {
 pub fn is_shortcut_registered(accelerator: String) -> bool {
     let state = SHORTCUT_STATE.lock();
     state.registered.contains_key(&accelerator)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const CMD_OR_CTRL: Modifiers = if cfg!(target_os = "macos") {
+        Modifiers::META
+    } else {
+        Modifiers::CONTROL
+    };
+
+    #[test]
+    fn cmd_or_ctrl_maps_to_the_platform_modifier() {
+        let expected = Some(HotKey::new(Some(CMD_OR_CTRL), Code::KeyS));
+        assert_eq!(parse_accelerator("CmdOrCtrl+S"), expected);
+        assert_eq!(parse_accelerator("CommandOrControl+S"), expected);
+        assert_eq!(
+            parse_accelerator("CmdOrCtrl+Shift+A"),
+            Some(HotKey::new(
+                Some(CMD_OR_CTRL | Modifiers::SHIFT),
+                Code::KeyA
+            ))
+        );
+    }
+
+    #[test]
+    fn unknown_tokens_are_rejected() {
+        assert_eq!(parse_accelerator("Ctrl+Shfit+S"), None);
+        assert_eq!(parse_accelerator("Ctrl+?+S"), None);
+        assert_eq!(parse_accelerator("Ctrl++S"), None);
+        assert_eq!(parse_accelerator(""), None);
+    }
+
+    #[test]
+    fn modifiers_without_a_key_are_rejected() {
+        assert_eq!(parse_accelerator("Ctrl+Shift"), None);
+        assert_eq!(parse_accelerator("CmdOrCtrl"), None);
+    }
+
+    #[test]
+    fn known_accelerators_parse_case_insensitively() {
+        assert_eq!(
+            parse_accelerator("Shift+A"),
+            Some(HotKey::new(Some(Modifiers::SHIFT), Code::KeyA))
+        );
+        assert_eq!(
+            parse_accelerator("ctrl+ALT+delete"),
+            Some(HotKey::new(
+                Some(Modifiers::CONTROL | Modifiers::ALT),
+                Code::Delete
+            ))
+        );
+    }
 }
